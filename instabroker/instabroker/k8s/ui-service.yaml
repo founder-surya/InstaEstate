@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: instabroker-ui-service
+  namespace: instabroker
+  labels:
+    app: instabroker-ui
+spec:
+  selector:
+    app: instabroker-ui
+  ports:
+  - port: 80
+    targetPort: 80
+    protocol: TCP
+  type: ClusterIP

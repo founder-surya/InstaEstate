@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaBroker - Premium Property Listings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-6">
+                <div class="flex items-center">
+                    <i class="fas fa-home text-blue-600 text-2xl mr-2"></i>
+                    <h1 class="text-2xl font-bold text-gray-900">InstaBroker</h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#properties" class="text-gray-700 hover:text-blue-600 transition-colors">Properties</a>
+                    <a href="#agents" class="text-gray-700 hover:text-blue-600 transition-colors">Agents</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="tel:+1234567890" class="flex items-center text-gray-700 hover:text-blue-600">
+                        <i class="fas fa-phone mr-1"></i>
+                        <span class="hidden sm:inline">(555) 123-4567</span>
+                    </a>
+                    <a href="mailto:info@instabroker.com" class="flex items-center text-gray-700 hover:text-blue-600">
+                        <i class="fas fa-envelope mr-1"></i>
+                        <span class="hidden sm:inline">Contact</span>
+                    </a>
+                    
+                    <!-- User Authentication Section -->
+                    <div id="authSection">
+                        <!-- Not logged in -->
+                        <div id="loginButton" class="hidden flex items-center space-x-2">
+                            <button onclick="showLoginModal()" 
+                                    class="bg-white text-blue-600 border border-blue-600 px-4 py-2 rounded hover:bg-blue-50 transition-colors">
+                                Login
+                            </button>
+                            <button onclick="showRegisterModal()" 
+                                    class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                                Register
+                            </button>
+                        </div>
+                        
+                        <!-- Logged in -->
+                        <div id="userSection" class="hidden flex items-center space-x-3">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-user text-gray-700"></i>
+                                <span id="userName" class="text-sm text-gray-700"></span>
+                                <i id="premiumBadge" class="fas fa-crown text-yellow-500 hidden" title="Premium Member"></i>
+                            </div>
+                            <button onclick="logout()" 
+                                    class="flex items-center text-gray-700 hover:text-red-600 transition-colors">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">Find Your Dream Property</h2>
+                <p class="text-xl md:text-2xl mb-8">Discover premium properties in the best locations</p>
+                <button onclick="document.getElementById('properties').scrollIntoView({behavior: 'smooth'})" 
+                        class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                    Browse Properties
+                </button>
+            </div>
+        </section>
+
+        <!-- Property Listings Section -->
+        <section id="properties" class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Property Listings</h2>
+                    <p class="text-lg text-gray-600">Find your perfect property from our extensive collection</p>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="mb-8 bg-white p-6 rounded-lg shadow-md">
+                    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                            <input type="text" id="locationFilter" placeholder="Enter location"
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Property Type</label>
+                            <select id="typeFilter" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">All Types</option>
+                                <option value="house">House</option>
+                                <option value="apartment">Apartment</option>
+                                <option value="condo">Condo</option>
+                                <option value="townhouse">Townhouse</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                            <select id="statusFilter" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">All Status</option>
+                                <option value="for-sale">For Sale</option>
+                                <option value="for-rent">For Rent</option>
+                                <option value="sold">Sold</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Min Price</label>
+                            <input type="number" id="minPriceFilter" placeholder="Min Price"
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Max Price</label>
+                            <input type="number" id="maxPriceFilter" placeholder="Max Price"
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Bedrooms</label>
+                            <select id="bedroomsFilter" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">Any</option>
+                                <option value="1">1+</option>
+                                <option value="2">2+</option>
+                                <option value="3">3+</option>
+                                <option value="4">4+</option>
+                                <option value="5">5+</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <button onclick="filterProperties()" class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-search mr-2"></i>Search Properties
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loading" class="flex justify-center items-center h-64 hidden">
+                    <div class="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
+                </div>
+
+                <!-- Error State -->
+                <div id="error" class="text-center py-12 hidden">
+                    <p class="text-red-600 text-lg mb-4">Failed to load properties</p>
+                    <button onclick="loadProperties()" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                        Try Again
+                    </button>
+                </div>
+
+                <!-- Results Count -->
+                <div class="mb-6">
+                    <p id="resultsCount" class="text-gray-600">Loading properties...</p>
+                </div>
+
+                <!-- Property Grid -->
+                <div id="propertyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Properties will be loaded here -->
+                </div>
+
+                <!-- No Results -->
+                <div id="noResults" class="text-center py-12 hidden">
+                    <i class="fas fa-search text-gray-400 text-6xl mb-4"></i>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">No properties found</h3>
+                    <p class="text-gray-600">Try adjusting your search filters</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Contact Our Team</h2>
+                    <p class="text-lg text-gray-600">Get in touch with our experienced real estate professionals</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="agentsGrid">
+                    <!-- Agents will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-home text-blue-400 text-2xl mr-2"></i>
+                        <h3 class="text-xl font-bold">InstaBroker</h3>
+                    </div>
+                    <p class="text-gray-400">Your trusted partner in finding the perfect property. We provide premium real estate services with personalized attention.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#properties" class="text-gray-400 hover:text-white">Properties</a></li>
+                        <li><a href="#agents" class="text-gray-400 hover:text-white">Agents</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-phone mr-2"></i>
+                            (555) 123-4567
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-envelope mr-2"></i>
+                            info@instabroker.com
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            123 Real Estate Ave, City, State 12345
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 InstaBroker. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-medium text-gray-900" id="modalTitle">Contact Agent</h3>
+                    <button onclick="closeContactModal()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="text-center">
+                        <h4 class="font-semibold text-gray-900" id="agentName"></h4>
+                        <p class="text-sm text-gray-600">Real Estate Agent</p>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-phone text-blue-600 mr-3"></i>
+                            <div>
+                                <p class="text-xs text-gray-500">Phone</p>
+                                <p class="font-medium" id="agentPhone"></p>
+                            </div>
+                            <button onclick="callAgent()" class="ml-auto bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+                                Call Now
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-envelope text-blue-600 mr-3"></i>
+                            <div>
+                                <p class="text-xs text-gray-500">Email</p>
+                                <p class="font-medium" id="agentEmail"></p>
+                            </div>
+                            <button onclick="emailAgent()" class="ml-auto bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+                                Send Email
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Instagram Video Section for Premium Users -->
+                    <div id="instagramVideoSection" class="hidden p-3 bg-blue-50 rounded-lg">
+                        <div class="flex items-center mb-2">
+                            <i class="fab fa-instagram text-blue-600 mr-2"></i>
+                            <div class="flex-1">
+                                <p class="text-xs text-gray-500">Property Video</p>
+                                <p class="font-medium text-sm" id="instagramAccount"></p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-700 mb-2" id="instagramTitle"></p>
+                        <a id="instagramLink" href="#" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center bg-gradient-to-r from-purple-500 to-pink-500 text-white px-4 py-2 rounded-lg text-sm hover:from-purple-600 hover:to-pink-600 transition-all">
+                            <i class="fab fa-instagram mr-2"></i>
+                            View on Instagram
+                        </a>
+                    </div>
+                    
+                    <div class="pt-4 border-t">
+                        <button onclick="closeContactModal()" 
+                                class="w-full bg-gray-200 text-gray-800 px-4 py-2 rounded hover:bg-gray-300 transition-colors">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-medium text-gray-900">Login</h3>
+                    <button onclick="closeLoginModal()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="mb-4 p-4 bg-blue-50 rounded-lg">
+                    <h4 class="font-semibold text-blue-900 mb-2">Demo Accounts:</h4>
+                    <div class="text-sm text-blue-800 space-y-2">
+                        <div>
+                            <strong>Premium User:</strong><br>
+                            Email: premium@test.com<br>
+                            Password: premium123
+                        </div>
+                        <div>
+                            <strong>Free User:</strong><br>
+                            Email: free@test.com<br>
+                            Password: free123
+                        </div>
+                    </div>
+                </div>
+
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="email" id="loginEmail" required
+                                   class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                   placeholder="Enter your email">
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <div class="relative">
+                            <i class="fas fa-lock absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="password" id="loginPassword" required
+                                   class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                   placeholder="Enter your password">
+                            <button type="button" onclick="togglePassword()" 
+                                    class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                <i id="passwordToggle" class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="loginError" class="hidden mb-4 p-3 bg-red-50 border border-red-200 rounded-md">
+                        <p class="text-sm text-red-600"></p>
+                    </div>
+
+                    <button type="submit" id="loginSubmit"
+                            class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        Login
+                    </button>
+                </form>
+
+                <div class="mt-4 text-center space-y-2">
+                    <p class="text-sm text-gray-600">
+                        Premium members get access to agent contact details
+                    </p>
+                    <p class="text-sm text-gray-600">
+                        Don't have an account? 
+                        <button onclick="switchToRegister()" class="text-blue-600 hover:text-blue-800 font-medium">
+                            Create one here
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+        <div class="relative top-10 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-medium text-gray-900">Create Account</h3>
+                    <button onclick="closeRegisterModal()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="registerName" required
+                                   class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                   placeholder="Enter your full name">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <div class="relative">
+                            <i class="fas fa-envelope absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="email" id="registerEmail" required
+                                   class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                   placeholder="Enter your email">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <div class="relative">
+                            <i class="fas fa-lock absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="password" id="registerPassword" required
+                                   class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                   placeholder="Enter your password">
+                            <button type="button" onclick="toggleRegisterPassword()" 
+                                    class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                <i id="registerPasswordIcon" class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                        <div class="relative">
+                            <i class="fas fa-lock absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="password" id="registerConfirmPassword" required
+                                   class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                   placeholder="Confirm your password">
+                            <button type="button" onclick="toggleRegisterConfirmPassword()" 
+                                    class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                <i id="registerConfirmPasswordIcon" class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Membership Type</label>
+                        <select id="registerMembershipType" 
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="free">Free Membership</option>
+                            <option value="premium">Premium Membership 👑</option>
+                        </select>
+                        <div class="mt-2 text-sm text-gray-600">
+                            <div class="flex items-center space-x-2 mb-1">
+                                <span class="text-green-600">✓</span>
+                                <span>Free: Browse properties</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-crown text-yellow-500"></i>
+                                <span>Premium: Access agent contact details</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="registerError" class="hidden mb-4 p-3 bg-red-50 border border-red-200 rounded-md">
+                        <p class="text-sm text-red-600"></p>
+                    </div>
+
+                    <button type="submit" id="registerSubmit"
+                            class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        Create Account
+                    </button>
+                </form>
+
+                <div class="mt-4 text-center">
+                    <p class="text-sm text-gray-600">
+                        Already have an account? 
+                        <button onclick="switchToLogin()" class="text-blue-600 hover:text-blue-800 font-medium">
+                            Login here
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5001/api';
+        let allProperties = [];
+        let currentUser = null;
+
+        // Mock users for demo
+        const mockUsers = {
+            'premium@test.com': {
+                password: 'premium123',
+                user: {
+                    id: '1',
+                    name: 'Premium User',
+                    email: 'premium@test.com',
+                    membershipType: 'premium'
+                }
+            },
+            'free@test.com': {
+                password: 'free123',
+                user: {
+                    id: '2',
+                    name: 'Free User',
+                    email: 'free@test.com',
+                    membershipType: 'free'
+                }
+            }
+        };
+
+        // Authentication functions
+        function checkAuthState() {
+            const storedUser = localStorage.getItem('instabroker_user');
+            if (storedUser) {
+                currentUser = JSON.parse(storedUser);
+                updateAuthUI();
+            } else {
+                showLoginButton();
+            }
+        }
+
+        function updateAuthUI() {
+            if (currentUser) {
+                document.getElementById('loginButton').classList.add('hidden');
+                document.getElementById('userSection').classList.remove('hidden');
+                document.getElementById('userName').textContent = currentUser.name;
+                
+                if (currentUser.membershipType === 'premium') {
+                    document.getElementById('premiumBadge').classList.remove('hidden');
+                } else {
+                    document.getElementById('premiumBadge').classList.add('hidden');
+                }
+            } else {
+                showLoginButton();
+            }
+        }
+
+        function showLoginButton() {
+            document.getElementById('loginButton').classList.remove('hidden');
+            document.getElementById('userSection').classList.add('hidden');
+        }
+
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginForm').reset();
+            document.getElementById('loginError').classList.add('hidden');
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('loginPassword');
+            const toggleIcon = document.getElementById('passwordToggle');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const submitButton = document.getElementById('loginSubmit');
+            const errorDiv = document.getElementById('loginError');
+            
+            submitButton.textContent = 'Logging in...';
+            submitButton.disabled = true;
+            errorDiv.classList.add('hidden');
+            
+            // Simulate API delay
+            setTimeout(() => {
+                const userAccount = mockUsers[email];
+                
+                if (userAccount && userAccount.password === password) {
+                    currentUser = userAccount.user;
+                    localStorage.setItem('instabroker_user', JSON.stringify(currentUser));
+                    updateAuthUI();
+                    closeLoginModal();
+                } else {
+                    errorDiv.querySelector('p').textContent = 'Invalid email or password';
+                    errorDiv.classList.remove('hidden');
+                }
+                
+                submitButton.textContent = 'Login';
+                submitButton.disabled = false;
+            }, 500);
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('instabroker_user');
+            updateAuthUI();
+        }
+
+        // Load properties on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthState();
+            loadProperties();
+            loadAgents();
+            setupEventListeners();
+        });
+
+        // Register Modal Functions
+        function showRegisterModal() {
+            document.getElementById('registerModal').classList.remove('hidden');
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.add('hidden');
+            document.getElementById('registerForm').reset();
+            document.getElementById('registerError').classList.add('hidden');
+        }
+
+        function switchToRegister() {
+            closeLoginModal();
+            showRegisterModal();
+        }
+
+        function switchToLogin() {
+            closeRegisterModal();
+            showLoginModal();
+        }
+
+        function toggleRegisterPassword() {
+            const passwordInput = document.getElementById('registerPassword');
+            const toggleIcon = document.getElementById('registerPasswordIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        function toggleRegisterConfirmPassword() {
+            const passwordInput = document.getElementById('registerConfirmPassword');
+            const toggleIcon = document.getElementById('registerConfirmPasswordIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            const membershipType = document.getElementById('registerMembershipType').value;
+            const submitButton = document.getElementById('registerSubmit');
+            const errorDiv = document.getElementById('registerError');
+            
+            // Validation
+            if (password !== confirmPassword) {
+                showRegisterError('Passwords do not match');
+                return;
+            }
+
+            if (password.length < 6) {
+                showRegisterError('Password must be at least 6 characters long');
+                return;
+            }
+            
+            submitButton.textContent = 'Creating Account...';
+            submitButton.disabled = true;
+            errorDiv.classList.add('hidden');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        password,
+                        membershipType
+                    }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    closeRegisterModal();
+                    showLoginModal();
+                    // You could also auto-login the user here
+                } else {
+                    showRegisterError(data.error || 'Registration failed');
+                }
+            } catch (error) {
+                showRegisterError('Registration failed. Please try again.');
+            } finally {
+                submitButton.textContent = 'Create Account';
+                submitButton.disabled = false;
+            }
+        }
+
+        function showRegisterError(message) {
+            const errorDiv = document.getElementById('registerError');
+            const errorText = errorDiv.querySelector('p');
+            errorText.textContent = message;
+            errorDiv.classList.remove('hidden');
+        }
+
+        function setupEventListeners() {
+            // Add event listeners for filter inputs
+            document.getElementById('locationFilter').addEventListener('input', debounce(filterProperties, 300));
+            document.getElementById('typeFilter').addEventListener('change', filterProperties);
+            document.getElementById('statusFilter').addEventListener('change', filterProperties);
+            document.getElementById('minPriceFilter').addEventListener('input', debounce(filterProperties, 300));
+            document.getElementById('maxPriceFilter').addEventListener('input', debounce(filterProperties, 300));
+            document.getElementById('bedroomsFilter').addEventListener('change', filterProperties);
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        async function loadProperties() {
+            const loading = document.getElementById('loading');
+            const error = document.getElementById('error');
+            const propertyGrid = document.getElementById('propertyGrid');
+            
+            loading.classList.remove('hidden');
+            error.classList.add('hidden');
+            propertyGrid.innerHTML = '';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/properties`);
+                if (!response.ok) {
+                    throw new Error('Failed to fetch properties');
+                }
+                
+                allProperties = await response.json();
+                displayProperties(allProperties);
+                updateResultsCount(allProperties.length);
+            } catch (err) {
+                console.error('Error loading properties:', err);
+                error.classList.remove('hidden');
+                updateResultsCount(0);
+            } finally {
+                loading.classList.add('hidden');
+            }
+        }
+
+        async function loadAgents() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/agents`);
+                if (!response.ok) {
+                    throw new Error('Failed to fetch agents');
+                }
+                
+                const agents = await response.json();
+                displayAgents(agents);
+            } catch (err) {
+                console.error('Error loading agents:', err);
+            }
+        }
+
+        function displayAgents(agents) {
+            const agentsGrid = document.getElementById('agentsGrid');
+            
+            agentsGrid.innerHTML = agents.map(agent => `
+                <div class="bg-gray-50 rounded-lg p-6 text-center">
+                    <img src="${agent.image}" 
+                         alt="${agent.name}" 
+                         class="w-24 h-24 rounded-full mx-auto mb-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">${agent.name}</h3>
+                    <p class="text-blue-600 font-medium mb-1">${agent.specialization}</p>
+                    <p class="text-sm text-gray-600 mb-4">${agent.experience} years experience</p>
+                    
+                    <div class="space-y-2">
+                        <button onclick="showContactDetails('${agent.id}', '${agent.name}', '${agent.phone}', '${agent.email}')"
+                                class="w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-phone mr-2"></i>Contact Agent
+                        </button>
+                        <div class="flex space-x-2">
+                            <a href="tel:${agent.phone}" 
+                               class="flex-1 bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm hover:bg-gray-300 transition-colors text-center">
+                                <i class="fas fa-phone mr-1"></i>Call
+                            </a>
+                            <a href="mailto:${agent.email}" 
+                               class="flex-1 bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm hover:bg-gray-300 transition-colors text-center">
+                                <i class="fas fa-envelope mr-1"></i>Email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProperties() {
+            const filters = {
+                location: document.getElementById('locationFilter').value.toLowerCase(),
+                type: document.getElementById('typeFilter').value,
+                status: document.getElementById('statusFilter').value,
+                minPrice: document.getElementById('minPriceFilter').value,
+                maxPrice: document.getElementById('maxPriceFilter').value,
+                bedrooms: document.getElementById('bedroomsFilter').value
+            };
+
+            const filteredProperties = allProperties.filter(property => {
+                if (filters.location && !property.location.toLowerCase().includes(filters.location)) {
+                    return false;
+                }
+                if (filters.type && property.type !== filters.type) {
+                    return false;
+                }
+                if (filters.status && property.status !== filters.status) {
+                    return false;
+                }
+                if (filters.minPrice && property.price < parseInt(filters.minPrice)) {
+                    return false;
+                }
+                if (filters.maxPrice && property.price > parseInt(filters.maxPrice)) {
+                    return false;
+                }
+                if (filters.bedrooms && property.bedrooms < parseInt(filters.bedrooms)) {
+                    return false;
+                }
+                return true;
+            });
+
+            displayProperties(filteredProperties);
+            updateResultsCount(filteredProperties.length);
+        }
+
+        function displayProperties(properties) {
+            const propertyGrid = document.getElementById('propertyGrid');
+            const noResults = document.getElementById('noResults');
+
+            if (properties.length === 0) {
+                propertyGrid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            
+            propertyGrid.innerHTML = properties.map(property => `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="relative">
+                        <img src="${property.images[0] || '/placeholder.jpg'}" 
+                             alt="${property.title}" 
+                             class="w-full h-48 object-cover">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2 py-1 text-xs font-semibold rounded-full ${getStatusClass(property.status)}">
+                                ${getStatusText(property.status)}
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-black bg-opacity-75 text-white px-2 py-1 text-sm font-bold rounded">
+                                ${formatPrice(property.price)}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">${property.title}</h3>
+                        
+                        <div class="flex items-center text-gray-600 mb-3">
+                            <i class="fas fa-map-marker-alt mr-1"></i>
+                            <span class="text-sm">${property.location}</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm text-gray-600 mb-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-bed mr-1"></i>
+                                <span>${property.bedrooms} bed</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-bath mr-1"></i>
+                                <span>${property.bathrooms} bath</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-ruler-combined mr-1"></i>
+                                <span>${property.area} sq ft</span>
+                            </div>
+                            ${property.parking > 0 ? `
+                            <div class="flex items-center">
+                                <i class="fas fa-car mr-1"></i>
+                                <span>${property.parking}</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                        
+                        <p class="text-gray-600 text-sm mb-3 line-clamp-2">${property.description}</p>
+                        
+                        ${property.agent ? `
+                        <div class="pt-3 border-t border-gray-200">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center">
+                                    <img src="${property.agent.image}" 
+                                         alt="${property.agent.name}" 
+                                         class="w-8 h-8 rounded-full mr-2">
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900">${property.agent.name}</p>
+                                        <p class="text-xs text-gray-600">${property.agent.specialization}</p>
+                                    </div>
+                                </div>
+                                <button onclick="showContactDetailsForProperty('${property.id}')" 
+                                        class="bg-blue-600 text-white px-3 py-1 rounded text-xs hover:bg-blue-700 transition-colors">
+                                    <i class="fas fa-phone mr-1"></i>Inquire
+                                </button>
+                            </div>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateResultsCount(count) {
+            const resultsCount = document.getElementById('resultsCount');
+            resultsCount.textContent = `Showing ${count} ${count === 1 ? 'property' : 'properties'}`;
+        }
+
+        function formatPrice(price) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 0,
+            }).format(price);
+        }
+
+        function getStatusClass(status) {
+            switch(status) {
+                case 'for-sale':
+                    return 'bg-green-100 text-green-800';
+                case 'for-rent':
+                    return 'bg-blue-100 text-blue-800';
+                case 'sold':
+                    return 'bg-gray-100 text-gray-800';
+                default:
+                    return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        function getStatusText(status) {
+            switch(status) {
+                case 'for-sale':
+                    return 'For Sale';
+                case 'for-rent':
+                    return 'For Rent';
+                case 'sold':
+                    return 'Sold';
+                default:
+                    return status;
+            }
+        }
+
+        // Contact Modal Functions
+        let currentAgentData = {};
+
+        function showContactDetailsForProperty(propertyId) {
+            const property = allProperties.find(p => p.id === propertyId);
+            if (property && property.agent) {
+                showContactDetails(
+                    property.agent.id,
+                    property.agent.name,
+                    property.agent.phone,
+                    property.agent.email,
+                    property.instagramVideo
+                );
+            }
+        }
+
+        function showContactDetails(agentId, agentName, agentPhone, agentEmail, instagramVideo = null) {
+            // Check if user is logged in
+            if (!currentUser) {
+                showLoginPrompt();
+                return;
+            }
+            
+            // Check if user has premium membership
+            if (currentUser.membershipType !== 'premium') {
+                showPremiumPrompt();
+                return;
+            }
+            
+            // Show full contact details for premium users
+            currentAgentData = {
+                id: agentId,
+                name: agentName,
+                phone: agentPhone,
+                email: agentEmail
+            };
+
+            document.getElementById('modalTitle').innerHTML = 'Contact Agent <i class="fas fa-crown text-yellow-500 ml-2"></i>';
+            document.getElementById('agentName').textContent = agentName;
+            document.getElementById('agentPhone').textContent = agentPhone;
+            document.getElementById('agentEmail').textContent = agentEmail;
+            
+            // Handle Instagram video section
+            const instagramSection = document.getElementById('instagramVideoSection');
+            if (instagramVideo && instagramVideo.url) {
+                document.getElementById('instagramAccount').textContent = '@' + instagramVideo.account;
+                document.getElementById('instagramTitle').textContent = instagramVideo.title;
+                document.getElementById('instagramLink').href = instagramVideo.url;
+                instagramSection.classList.remove('hidden');
+            } else {
+                instagramSection.classList.add('hidden');
+            }
+            
+            document.getElementById('contactModal').classList.remove('hidden');
+            
+            // Add event listener for ESC key
+            document.addEventListener('keydown', handleEscKey);
+        }
+
+        function showLoginPrompt() {
+            const modal = document.getElementById('contactModal');
+            const modalContent = modal.querySelector('.space-y-4');
+            
+            modalContent.innerHTML = `
+                <div class="text-center space-y-4">
+                    <i class="fas fa-lock text-gray-400 text-4xl"></i>
+                    <h4 class="font-semibold text-gray-900">Login Required</h4>
+                    <p class="text-sm text-gray-600">Please login to view agent contact details</p>
+                    <button onclick="closeContactModal(); showLoginModal();" 
+                            class="w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                        Login Now
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('modalTitle').textContent = 'Contact Agent';
+            modal.classList.remove('hidden');
+        }
+
+        function showPremiumPrompt() {
+            const modal = document.getElementById('contactModal');
+            const modalContent = modal.querySelector('.space-y-4');
+            
+            modalContent.innerHTML = `
+                <div class="text-center space-y-4">
+                    <i class="fas fa-crown text-yellow-500 text-4xl"></i>
+                    <h4 class="font-semibold text-gray-900">Premium Members Only</h4>
+                    <p class="text-sm text-gray-600">Access to agent contact details is available for premium members only.</p>
+                    <div class="bg-yellow-50 p-3 rounded-lg text-sm text-yellow-800">
+                        <p><strong>For demo purposes:</strong></p>
+                        <p>Login with: premium@test.com / premium123</p>
+                    </div>
+                    <button onclick="closeContactModal();" 
+                            class="w-full bg-gray-200 text-gray-800 px-4 py-2 rounded hover:bg-gray-300 transition-colors">
+                        Close
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('modalTitle').textContent = 'Premium Feature';
+            modal.classList.remove('hidden');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.add('hidden');
+            document.removeEventListener('keydown', handleEscKey);
+        }
+
+        function handleEscKey(event) {
+            if (event.key === 'Escape') {
+                closeContactModal();
+            }
+        }
+
+        function callAgent() {
+            if (currentAgentData.phone) {
+                window.location.href = `tel:${currentAgentData.phone}`;
+            }
+        }
+
+        function emailAgent() {
+            if (currentAgentData.email) {
+                const subject = encodeURIComponent('Property Inquiry - InstaBroker');
+                const body = encodeURIComponent(`Hi ${currentAgentData.name},\n\nI am interested in learning more about your property listings. Please contact me at your earliest convenience.\n\nBest regards`);
+                window.location.href = `mailto:${currentAgentData.email}?subject=${subject}&body=${body}`;
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target === modal) {
+                closeContactModal();
+            }
+        }
+    </script>
+</body>
+</html>

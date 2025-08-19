@@ -1,0 +1,141 @@
+services:
+  # Backend API Service with Firebase
+  backend-firebase:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: instabroker-backend-firebase
+    ports:
+      - "5001:5001"
+    environment:
+      - USE_FIREBASE=true
+      - FIREBASE_PROJECT_ID=${FIREBASE_PROJECT_ID:-instabroker-properties}
+      - FLASK_ENV=production
+      - FLASK_APP=app_hybrid.py
+    volumes:
+      - backend_data:/app/instance
+      # Mount Firebase service account if available
+      - ${FIREBASE_SERVICE_ACCOUNT_PATH:-./backend/firebase-service-account.json}:/app/firebase-service-account.json:ro
+    networks:
+      - instabroker-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Backend API Service with SQLite (fallback)
+  backend-sqlite:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: instabroker-backend-sqlite
+    ports:
+      - "5002:5001"
+    environment:
+      - USE_FIREBASE=false
+      - FLASK_ENV=production
+      - FLASK_APP=app_hybrid.py
+    volumes:
+      - backend_data:/app/instance
+    networks:
+      - instabroker-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # React UI Service (Firebase)
+  react-ui-firebase:
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+    container_name: instabroker-react-ui-firebase
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend-firebase
+    networks:
+      - instabroker-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # React UI Service (SQLite)
+  react-ui-sqlite:
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+    container_name: instabroker-react-ui-sqlite
+    ports:
+      - "3001:80"
+    depends_on:
+      - backend-sqlite
+    networks:
+      - instabroker-network
+    restart: unless-stopped
+    environment:
+      - VITE_API_URL=http://localhost:5002
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # HTML UI Service (Firebase)
+  html-ui-firebase:
+    build:
+      context: ./html-ui
+      dockerfile: Dockerfile
+    container_name: instabroker-html-ui-firebase
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend-firebase
+    networks:
+      - instabroker-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # HTML UI Service (SQLite)
+  html-ui-sqlite:
+    build:
+      context: ./html-ui
+      dockerfile: Dockerfile
+    container_name: instabroker-html-ui-sqlite
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend-sqlite
+    networks:
+      - instabroker-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  instabroker-network:
+    driver: bridge
+
+volumes:
+  backend_data:
+    driver: local

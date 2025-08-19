@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: instabroker-backend
+  namespace: instabroker
+  labels:
+    app: instabroker-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: instabroker-backend
+  template:
+    metadata:
+      labels:
+        app: instabroker-backend
+    spec:
+      containers:
+      - name: backend
+        image: ${BACKEND_IMAGE}
+        ports:
+        - containerPort: 5001
+        env:
+        - name: FLASK_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: instabroker-config
+              key: FLASK_ENV
+        - name: FLASK_APP
+          valueFrom:
+            configMapKeyRef:
+              name: instabroker-config
+              key: FLASK_APP
+        - name: USE_FIREBASE
+          valueFrom:
+            configMapKeyRef:
+              name: instabroker-config
+              key: USE_FIREBASE
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5001
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5001
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        volumeMounts:
+        - name: data-volume
+          mountPath: /app/instance
+      volumes:
+      - name: data-volume
+        emptyDir: {}

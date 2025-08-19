@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: instabroker-config
+  namespace: instabroker
+data:
+  FLASK_ENV: "production"
+  FLASK_APP: "app_hybrid.py"
+  USE_FIREBASE: "false"
+  VITE_API_URL: "http://instabroker-backend-service:5001"
